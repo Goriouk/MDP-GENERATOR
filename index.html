@@ -1,0 +1,218 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Impact&display=swap');
+*{box-sizing:border-box}
+.pg-root{background:#0a0a0a;border-radius:16px;padding:0 0 1.5rem;overflow:hidden;font-family:var(--font-sans)}
+.pg-header{background:linear-gradient(135deg,#0d0d1a 0%,#1a0533 30%,#0a1628 60%,#001a1a 100%);padding:1.5rem 1rem;text-align:center;border-bottom:1px solid #1e3a5f;position:relative;overflow:hidden}
+.pg-header::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 40px,rgba(0,200,255,.03) 40px,rgba(0,200,255,.03) 41px),repeating-linear-gradient(0deg,transparent,transparent 40px,rgba(0,200,255,.03) 40px,rgba(0,200,255,.03) 41px)}
+.pg-title{font-family:'Impact',impact,sans-serif;font-size:36px;font-weight:400;letter-spacing:.12em;background:linear-gradient(90deg,#00c8ff,#a855f7,#00ffcc,#00c8ff);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:titleShimmer 4s linear infinite;margin:0;line-height:1.1}
+@keyframes titleShimmer{0%{background-position:0%}100%{background-position:300%}}
+.pg-subtitle{font-size:11px;letter-spacing:.3em;color:#4a7a9b;margin-top:6px;text-transform:uppercase}
+.pg-body{padding:1.25rem 1.25rem 0}
+.section-label{font-size:11px;font-weight:500;color:#4a7a9b;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px}
+.password-box{font-family:var(--font-mono);font-size:17px;font-weight:500;color:#00ffcc;background:#0d1117;border:1px solid #1e3a5f;border-radius:10px;padding:13px 15px;word-break:break-all;min-height:50px;display:flex;align-items:center;letter-spacing:.04em;text-shadow:0 0 12px rgba(0,255,204,.4);margin-bottom:1.25rem}
+.divider{height:1px;background:linear-gradient(90deg,transparent,#1e3a5f,transparent);margin:1.25rem 0}
+.progress-track{height:8px;border-radius:4px;background:#111;border:1px solid #1e3a5f;overflow:hidden;margin-bottom:6px}
+.progress-bar{height:100%;border-radius:4px;transition:width .4s cubic-bezier(.4,0,.2,1),background .4s}
+.strength-row{display:flex;justify-content:space-between;align-items:center}
+.strength-label{font-size:13px;font-weight:500}
+.strength-score{font-size:12px;color:#4a7a9b}
+.warn-row{font-size:12px;color:#EF9F27;display:flex;align-items:center;gap:5px;min-height:18px;margin-top:5px}
+.length-row{display:flex;align-items:center;gap:12px;margin-bottom:1.25rem}
+.length-val{font-size:15px;font-weight:500;min-width:28px;text-align:right;color:#00c8ff}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1.25rem}
+.opt-btn{display:flex;align-items:center;gap:7px;padding:9px 11px;border-radius:8px;border:1px solid #1e3a5f;background:#0d1117;cursor:pointer;font-size:13px;color:#4a7a9b;transition:all .2s;user-select:none}
+.opt-btn:hover{border-color:#378ADD;color:#85B7EB}
+.opt-btn.active{background:rgba(0,200,255,.08);border-color:#00c8ff;color:#00c8ff}
+.opt-btn i{font-size:15px}
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+
+.btn-3d{
+  padding:11px 8px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:500;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  border:none;outline:none;user-select:none;letter-spacing:.03em;
+  transition:transform .1s,box-shadow .1s;
+  position:relative;top:0;
+}
+.btn-gen{
+  background:linear-gradient(180deg,#1a6bb5 0%,#0c447c 100%);
+  color:#e0f0ff;
+  box-shadow:0 6px 0 #042C53,0 8px 14px rgba(0,0,0,.5);
+}
+.btn-gen:hover{background:linear-gradient(180deg,#2080d0 0%,#185FA5 100%)}
+.btn-gen:active{transform:translateY(4px);box-shadow:0 2px 0 #042C53,0 3px 6px rgba(0,0,0,.5)}
+
+.btn-copy{
+  background:linear-gradient(180deg,#0f8a65 0%,#085041 100%);
+  color:#ccfff0;
+  box-shadow:0 6px 0 #04342C,0 8px 14px rgba(0,0,0,.5);
+}
+.btn-copy:hover{background:linear-gradient(180deg,#1DAA7A 0%,#0F6E56 100%)}
+.btn-copy:active{transform:translateY(4px);box-shadow:0 2px 0 #04342C,0 3px 6px rgba(0,0,0,.5)}
+
+.btn-reset{
+  background:linear-gradient(180deg,#3d1a52 0%,#26215C 100%);
+  color:#d9c8ff;
+  box-shadow:0 6px 0 #1a1040,0 8px 14px rgba(0,0,0,.5);
+  padding:11px 8px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:500;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  border:none;outline:none;user-select:none;letter-spacing:.03em;
+  transition:transform .1s,box-shadow .1s;
+}
+.btn-reset:hover{background:linear-gradient(180deg,#5a2a75 0%,#3C3489 100%)}
+.btn-reset:active{transform:translateY(4px);box-shadow:0 2px 0 #1a1040,0 3px 6px rgba(0,0,0,.5)}
+
+input[type=range]{accent-color:#00c8ff}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0)">Générateur de mot de passe sécurisé avec style futuriste.</h2>
+
+<div class="pg-root">
+
+  <div class="pg-header">
+    <div class="pg-title">IA MDP GENERATOR</div>
+    <div class="pg-subtitle">Générateur de mots de passe sécurisés</div>
+  </div>
+
+  <div class="pg-body">
+
+    <div class="password-box" id="pwdDisplay" aria-live="polite" aria-label="Mot de passe généré">
+      <span style="color:#2a4a5a;font-family:var(--font-sans);font-size:13px;font-weight:400;letter-spacing:0">Cliquez sur « Générer »</span>
+    </div>
+
+    <div class="section-label">Force du mot de passe</div>
+    <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="strength-row">
+      <span class="strength-label" id="strengthLabel" style="color:#4a7a9b">—</span>
+      <span class="strength-score" id="strengthScore"></span>
+    </div>
+    <div class="warn-row" id="warnRow"></div>
+
+    <div class="divider"></div>
+
+    <div class="length-row">
+      <span class="section-label" style="margin:0;white-space:nowrap;color:#4a7a9b">Longueur</span>
+      <input type="range" min="8" max="20" value="14" id="lengthSlider" step="1" style="flex:1" aria-label="Longueur du mot de passe">
+      <span class="length-val" id="lengthVal">14</span>
+    </div>
+
+    <div class="section-label">Types de caractères</div>
+    <div class="options-grid">
+      <button class="opt-btn active" data-key="lower" aria-pressed="true"><i class="ti ti-letter-case-lower" aria-hidden="true"></i>Minuscules (a-z)</button>
+      <button class="opt-btn active" data-key="upper" aria-pressed="true"><i class="ti ti-letter-case-upper" aria-hidden="true"></i>Majuscules (A-Z)</button>
+      <button class="opt-btn active" data-key="digits" aria-pressed="true"><i class="ti ti-number" aria-hidden="true"></i>Chiffres (0-9)</button>
+      <button class="opt-btn active" data-key="symbols" aria-pressed="true"><i class="ti ti-at" aria-hidden="true"></i>Symboles (!@#…)</button>
+      <button class="opt-btn" data-key="punct" aria-pressed="false" style="grid-column:1/-1"><i class="ti ti-dots" aria-hidden="true"></i>Ponctuation (.,;:!?…)</button>
+    </div>
+
+    <div class="actions">
+      <button class="btn-3d btn-gen" id="genBtn" aria-label="Générer un mot de passe"><i class="ti ti-refresh" aria-hidden="true"></i>Générer</button>
+      <button class="btn-3d btn-copy" id="copyBtn" aria-label="Copier le mot de passe"><i class="ti ti-copy" aria-hidden="true"></i>Copier</button>
+      <button class="btn-reset" id="resetBtn" aria-label="Réinitialiser"><i class="ti ti-rotate" aria-hidden="true"></i>Reset</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const CHARSETS={lower:'abcdefghijklmnopqrstuvwxyz',upper:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',digits:'0123456789',symbols:'!@#$%^&*()-_=+[]{}|<>?/~',punct:'.,;:!?\'"`\u2026\u2013\u2014'};
+const COMMON_PATTERNS=[/^(.)\1+$/,/^(01|12|23|34|45|56|67|78|89|90)+/,/password/i,/motdepasse/i,/qwerty/i,/azerty/i,/^[a-z]+$/i,/^[0-9]+$/];
+let activeKeys=new Set(['lower','upper','digits','symbols']);
+let currentPwd='';
+const slider=document.getElementById('lengthSlider');
+const lenVal=document.getElementById('lengthVal');
+const display=document.getElementById('pwdDisplay');
+const bar=document.getElementById('progressBar');
+const sLabel=document.getElementById('strengthLabel');
+const sScore=document.getElementById('strengthScore');
+const warnRow=document.getElementById('warnRow');
+const genBtn=document.getElementById('genBtn');
+const copyBtn=document.getElementById('copyBtn');
+const resetBtn=document.getElementById('resetBtn');
+
+slider.addEventListener('input',()=>{lenVal.textContent=slider.value;if(currentPwd)generate();});
+
+document.querySelectorAll('.opt-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const k=btn.dataset.key;
+    if(activeKeys.has(k)){if(activeKeys.size===1)return;activeKeys.delete(k);btn.classList.remove('active');btn.setAttribute('aria-pressed','false');}
+    else{activeKeys.add(k);btn.classList.add('active');btn.setAttribute('aria-pressed','true');}
+    if(currentPwd)generate();
+  });
+});
+
+genBtn.addEventListener('click',generate);
+copyBtn.addEventListener('click',copyPwd);
+resetBtn.addEventListener('click',reset);
+
+function generate(){
+  const len=parseInt(slider.value);
+  let pool='';
+  activeKeys.forEach(k=>pool+=CHARSETS[k]);
+  if(!pool)return;
+  let arr=new Uint32Array(len);
+  crypto.getRandomValues(arr);
+  let pwdArr=Array.from(arr).map(n=>pool[n%pool.length]);
+  let forced=[];
+  activeKeys.forEach(k=>{let cs=CHARSETS[k];let b=new Uint32Array(1);crypto.getRandomValues(b);forced.push(cs[b[0]%cs.length]);});
+  forced.forEach((c,i)=>pwdArr[i]=c);
+  for(let i=pwdArr.length-1;i>0;i--){let rb=new Uint32Array(1);crypto.getRandomValues(rb);let j=rb[0]%(i+1);[pwdArr[i],pwdArr[j]]=[pwdArr[j],pwdArr[i]];}
+  currentPwd=pwdArr.join('');
+  display.textContent=currentPwd;
+  display.style.color='#00ffcc';
+  display.style.textShadow='0 0 12px rgba(0,255,204,.4)';
+  analyzeStrength(currentPwd);
+}
+
+function analyzeStrength(pwd){
+  let score=0;const len=pwd.length;
+  const hasLower=/[a-z]/.test(pwd),hasUpper=/[A-Z]/.test(pwd),hasDigit=/[0-9]/.test(pwd),hasSymbol=/[^a-zA-Z0-9]/.test(pwd);
+  if(len>=8)score+=15;if(len>=12)score+=15;if(len>=16)score+=10;if(len>=20)score+=10;
+  if(hasLower)score+=10;if(hasUpper)score+=15;if(hasDigit)score+=15;if(hasSymbol)score+=20;
+  const uniq=new Set(pwd).size;
+  if(uniq>=len*.6)score+=10;if(uniq>=len*.8)score+=5;if(uniq===len)score+=5;
+  let warn='';
+  for(let pat of COMMON_PATTERNS){if(pat.test(pwd)){score=Math.max(0,score-25);warn='Motif simple d\u00e9tect\u00e9 \u2014 essayez de reg\u00e9n\u00e9rer.';break;}}
+  let rep=false;for(let i=0;i<pwd.length-2;i++){if(pwd[i]===pwd[i+1]&&pwd[i+1]===pwd[i+2]){rep=true;break;}}
+  if(rep){score=Math.max(0,score-15);warn=warn||'Caract\u00e8res cons\u00e9cutifs r\u00e9p\u00e9t\u00e9s d\u00e9tect\u00e9s.';}
+  score=Math.min(100,score);
+  let color,label;
+  if(score<30){color='#E24B4A';label='Tr\u00e8s faible';}
+  else if(score<50){color='#EF9F27';label='Faible';}
+  else if(score<70){color='#BA7517';label='Moyen';}
+  else if(score<85){color='#639922';label='Fort';}
+  else{color='#1D9E75';label='Tr\u00e8s fort';}
+  bar.style.width=score+'%';bar.style.background=color;
+  sLabel.textContent=label;sLabel.style.color=color;
+  sScore.textContent=score+' / 100';
+  warnRow.innerHTML=warn?`<i class="ti ti-alert-triangle" aria-hidden="true" style="font-size:14px"></i>${warn}`:'';
+}
+
+async function copyPwd(){
+  if(!currentPwd)return;
+  try{
+    await navigator.clipboard.writeText(currentPwd);
+    copyBtn.innerHTML='<i class="ti ti-check" aria-hidden="true"></i>Copi\u00e9\u00a0!';
+    setTimeout(()=>{copyBtn.innerHTML='<i class="ti ti-copy" aria-hidden="true"></i>Copier';},2000);
+  }catch(e){
+    copyBtn.innerHTML='<i class="ti ti-x" aria-hidden="true"></i>Erreur';
+    setTimeout(()=>{copyBtn.innerHTML='<i class="ti ti-copy" aria-hidden="true"></i>Copier';},2000);
+  }
+}
+
+function reset(){
+  currentPwd='';
+  slider.value=14;
+  lenVal.textContent='14';
+  activeKeys=new Set(['lower','upper','digits','symbols']);
+  document.querySelectorAll('.opt-btn').forEach(btn=>{
+    const k=btn.dataset.key;
+    if(activeKeys.has(k)){btn.classList.add('active');btn.setAttribute('aria-pressed','true');}
+    else{btn.classList.remove('active');btn.setAttribute('aria-pressed','false');}
+  });
+  display.innerHTML='<span style="color:#2a4a5a;font-family:var(--font-sans);font-size:13px;font-weight:400;letter-spacing:0">Cliquez sur \u00ab\u00a0G\u00e9n\u00e9rer\u00a0\u00bb</span>';
+  bar.style.width='0%';
+  sLabel.textContent='\u2014';sLabel.style.color='#4a7a9b';
+  sScore.textContent='';warnRow.innerHTML='';
+}
+</script>
